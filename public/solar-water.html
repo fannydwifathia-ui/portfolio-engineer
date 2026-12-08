@@ -33,7 +33,12 @@
     a:focus-visible { outline: 2px solid #54edff; outline-offset: 5px; }
     header { margin: clamp(2.5rem, 6vw, 5rem) 0 2rem; }
     h1 { margin: .25em 0; font-size: clamp(2.5rem, 7vw, 4.75rem); line-height: 1.05; letter-spacing: -.05em; }
-    header p:last-child { max-width: 48ch; font-size: 1.2rem; }
+    header p:not(.status) {
+      max-width: 70ch;
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
     figure { margin: 0; }
     figure img { display: block; width: 100%; height: auto; }
     figcaption { margin-top: .5rem; }
