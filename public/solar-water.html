@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Solar-powered water access project by Fanny Dwifathia.">
+  <title>Solar-powered water access | Fanny Dwifathia</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #03121e;
+      --text: #e7fbff;
+      --line: #23758d;
+      --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    }
+    :root[data-theme="light"] { --bg: #082536; --line: #398ba0; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0 auto;
+      max-width: 64rem;
+      padding: 2rem clamp(1.25rem, 5vw, 4rem) 4rem;
+      background-color: var(--bg);
+      background-image: linear-gradient(#3ce7ff18 1px, transparent 1px), linear-gradient(90deg, #3ce7ff18 1px, transparent 1px), radial-gradient(ellipse at top, #12536a, transparent 65%);
+      background-size: 48px 48px, 48px 48px, cover;
+      background-attachment: fixed;
+      color: var(--text);
+      font: 1rem/1.65 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    nav { padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+    a { color: inherit; text-underline-offset: .25em; }
+    nav a, .status, figcaption { font: .8rem/1.6 var(--mono); }
+    a:focus-visible { outline: 2px solid #54edff; outline-offset: 5px; }
+    header { margin: clamp(2.5rem, 6vw, 5rem) 0 2rem; }
+    h1 { margin: .25em 0; font-size: clamp(2.5rem, 7vw, 4.75rem); line-height: 1.05; letter-spacing: -.05em; }
+    header p:last-child { max-width: 48ch; font-size: 1.2rem; }
+    figure { margin: 0; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: .5rem; }
+    section { margin-top: 2.5rem; }
+    h2 { font-size: 1.5rem; margin-bottom: .5rem; }
+    ul { margin-top: .5rem; padding-left: 1.3rem; }
+    li + li { margin-top: .4rem; }
+    .report { display: block; width: 100%; height: min(75vh, 900px); min-height: 420px; border: 1px solid var(--line); background: #fff; }
+  </style>
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('fanny-pcb-theme') || 'light';
+    } catch { /* Use the default theme when storage is unavailable. */ }
+  </script>
+</head>
+<body>
+  <nav aria-label="Portfolio"><a href="index.html#solar-water">← Back to projects</a></nav>
+  <main>
+    <header>
+      <p class="status">Solar Chapter · 2022–2023</p>
+      <h1>Solar-powered water access</h1>
+      <p>Sizing a solar pumping system and elevated reservoir to support gravity-fed water distribution for communities.</p>
+    </header>
+    <figure>
+      <img src="solar-water-system.jpeg" width="1916" height="821" alt="Diagram of the solar-powered water system showing solar panels, a pump, lower and upper reservoirs, and distribution to two hamlets.">
+      <figcaption>Solar-powered water system overview</figcaption>
+    </figure>
+    <section>
+      <h2>My role</h2>
+      <p>Project Development Lead. Coordinated technical planning and vendor communication for a solar-powered water system.</p>
+      <h2>Engineering contributions</h2>
+      <ul>
+        <li>Calculated pump capacity, total dynamic head, flow rate, and projected daily water output.</li>
+        <li>Sized the PV array using pump consumption, efficiency losses, and peak sun hours.</li>
+        <li>Helped design and oversee an elevated reservoir for gravity-driven distribution.</li>
+      </ul>
+      <p>Team contribution · October 2022–December 2023</p>
+    </section>
+    <section>
+      <h2>Water for Bisesmus report</h2>
+      <p><a href="Water_for_Bisesmus.pdf">Open or download the full PDF</a></p>
+      <iframe class="report" src="Water_for_Bisesmus.pdf" title="Water for Bisesmus project report"></iframe>
+    </section>
+  </main>
+</body>
+</html>
