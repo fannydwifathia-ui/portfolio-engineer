@@ -4,29 +4,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta
+    name="description"
+    content="SAE Aero Design cargo aircraft engineering project by Fanny Dwifathia."
+  >
+
   <title>Electric cargo aircraft | Fanny Dwifathia</title>
+
   <style>
     :root {
-      color-scheme: light;
-      --bg: #69e4ff;
-      --text: #043039;
-      --line: #227b8f;
-      --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-    }
-    :root[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #053641;
-      --text: #f4fdff;
-      --line: #499bad;
+      --bg: #03121e;
+      --text: #e7fbff;
+      --line: #23758d;
+      --mono: 'SFMono-Regular', Consolas,
+              'Liberation Mono', monospace;
     }
-    * { box-sizing: border-box; }
+
+    :root[data-theme="light"] {
+      --bg: #082536;
+      --line: #398ba0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0 auto;
       max-width: 64rem;
       padding: 2rem clamp(1.25rem, 5vw, 4rem) 4rem;
-      background: var(--bg);
+
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(#3ce7ff18 1px, transparent 1px),
+        linear-gradient(90deg, #3ce7ff18 1px, transparent 1px),
+        radial-gradient(
+          ellipse at top,
+          #12536a,
+          transparent 65%
+        );
+
+      background-size: 48px 48px, 48px 48px, cover;
+      background-attachment: fixed;
+
       color: var(--text);
-      font: 1rem/1.65 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      font: 1rem/1.65 -apple-system,
+            BlinkMacSystemFont,
+            'Segoe UI', sans-serif;
     }
 
     nav {
@@ -36,16 +63,20 @@
 
     a {
       color: inherit;
-      font: .875rem var(--mono);
       text-underline-offset: .25em;
+    }
+
+    nav a, .status, figcaption {
+      font: .8rem/1.6 var(--mono);
+    }
+
+    a:focus-visible {
+      outline: 2px solid #54edff;
+      outline-offset: 5px;
     }
 
     header {
       margin: clamp(2.5rem, 6vw, 5rem) 0 2rem;
-    }
-
-    .status, figcaption {
-      font: .8rem/1.6 var(--mono);
     }
 
     h1 {
@@ -55,7 +86,6 @@
       letter-spacing: -.05em;
     }
 
-    /* Match Solar Chapter introductory paragraph */
     header p:not(.status) {
       max-width: 70ch;
       font-size: 1rem;
@@ -78,13 +108,18 @@
       margin-top: .5rem;
     }
 
-    /* Removed max-width: 65ch to match Solar Chapter */
     section {
       margin-top: 2.5rem;
     }
 
     h2 {
       font-size: 1.5rem;
+      margin-bottom: .5rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin-top: 1.75rem;
       margin-bottom: .5rem;
     }
 
@@ -97,26 +132,32 @@
       margin-top: .4rem;
     }
 
-    :root {
-      color-scheme: dark;
-      --bg: #03121e;
-      --text: #e7fbff;
-      --line: #23758d;
+    /* Engineering equations */
+    .equation {
+      font-family: var(--mono);
+      font-size: .9rem;
+      line-height: 1.8;
+      margin: 1rem 0;
+      overflow-wrap: anywhere;
     }
 
-    :root[data-theme="light"] {
-      --bg: #082536;
-      --text: #e7fbff;
-      --line: #398ba0;
+    /* Engineering data table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
     }
 
-    body {
-      background-image:
-        linear-gradient(#3ce7ff18 1px, transparent 1px),
-        linear-gradient(90deg, #3ce7ff18 1px, transparent 1px),
-        radial-gradient(ellipse at top, #12536a, transparent 65%);
-      background-size: 48px 48px, 48px 48px, cover;
-      background-attachment: fixed;
+    .data-table th,
+    .data-table td {
+      padding: .75rem .5rem;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      font-weight: 600;
     }
   </style>
 
@@ -131,21 +172,30 @@
 </head>
 
 <body>
+
   <nav aria-label="Portfolio">
-    <a href="index.html#cargo-aircraft">← Back to projects</a>
+    <a href="index.html#cargo-aircraft">
+      ← Back to projects
+    </a>
   </nav>
 
   <main>
+
+    <!-- PROJECT TITLE -->
     <header>
       <p class="status">SAE Aero Design · 2020–2021</p>
+
       <h1>Cargo Plane</h1>
+
       <p>
-        Avionics and propulsion selection, electrical sizing,
-        manufacturing, and structural testing for an RC cargo plane.
+        Avionics and propulsion selection, electrical
+        sizing, manufacturing, and structural testing
+        for an RC cargo plane.
       </p>
     </header>
 
-    <!-- CARGO PLANE ILLUSTRATION -->
+
+    <!-- AIRCRAFT ILLUSTRATION -->
     <figure>
       <img
         src="cargo-aircraft.png"
@@ -153,68 +203,930 @@
         height="895"
         alt="Technical illustration of a cargo aircraft with its airframe, wings, tail, and landing gear."
       >
-      <figcaption>Cargo aircraft · Concept illustration</figcaption>
+
+      <figcaption>
+        Cargo aircraft · Concept illustration
+      </figcaption>
     </figure>
+
 
     <!-- OVERVIEW -->
     <section>
       <h2>Overview</h2>
 
       <p>
-        <strong>Cargo Plane</strong> was a multidisciplinary engineering
-        project developed by a student team at the University of
-        California, Irvine, as part of the 2021 SAE Aero Design
-        competition. The objective was to design, build, and test a
-        remotely controlled aircraft capable of carrying cargo while
-        meeting competition requirements for aircraft performance,
+        <strong>Cargo Plane</strong> was a multidisciplinary
+        engineering project developed by a student team
+        at the University of California, Irvine, as
+        part of the 2021 SAE Aero Design competition.
+        The objective was to design, build, and test
+        a remotely controlled aircraft capable of
+        carrying cargo while meeting competition
+        requirements for aircraft performance,
         structural integrity, and safety.
       </p>
 
       <p>
-        The project brought together several engineering disciplines,
-        including aerodynamics, structural design, propulsion,
-        avionics, and manufacturing. Through collaborative design,
-        CAD modeling, component selection, fabrication, and testing,
-        the team worked to develop a lightweight aircraft that
-        balanced payload capacity, flight performance, and reliability.
-        The project provided hands-on experience in aircraft
-        development, engineering problem-solving, and integrating
-        electrical and mechanical systems into a functional design.
+        The project brought together several engineering
+        disciplines, including aerodynamics, structural
+        design, propulsion, avionics, and manufacturing.
+        Through collaborative design, CAD modeling,
+        component selection, fabrication, and testing,
+        the team worked to develop a lightweight
+        aircraft that balanced payload capacity,
+        flight performance, and reliability.
+        The project provided hands-on experience
+        in aircraft development, engineering
+        problem-solving, and integrating electrical
+        and mechanical systems into a functional design.
       </p>
     </section>
+
 
     <!-- MY ROLE -->
     <section>
       <h2>My role</h2>
 
-      <p>
-        Avionics &amp; Propulsion Lead, with manufacturing and
-        test contributions on a university team.
-      </p>
-
-      <h2>Engineering contributions</h2>
-
       <ul>
         <li>
-          Selected motor, propeller, ESC, servos, and battery
-          within payload constraints.
+          <strong>Avionics &amp; Propulsion Lead:</strong>
+          Designed the aircraft's electrical system
+          layout and integrated propulsion and
+          flight-control electronics. Evaluated
+          motor–propeller compatibility and selected
+          propulsion components based on aircraft
+          weight, thrust requirements, and payload
+          constraints.
         </li>
+
         <li>
-          Performed thrust-to-weight and electrical power
-          sizing for current and endurance.
+          <strong>Aircraft Manufacturing:</strong>
+          Fabricated airframe components using
+          laser cutting, assembled the aircraft's
+          structural framework, and applied
+          MonoKote heat-shrink covering to the
+          completed airframe.
         </li>
+
         <li>
-          Supported assembly and fit checks across wing,
-          fuselage, and tail interfaces.
-        </li>
-        <li>
-          Conducted wing spar load and destructive testing
-          to evaluate structural margins.
+          <strong>Structural Testing &amp; Validation:</strong>
+          Conducted wing spar load testing before
+          rib installation and evaluated structural
+          integrity, component fit, and mechanical
+          connections across the wing, fuselage,
+          and tail assemblies.
         </li>
       </ul>
 
-      <p>Team contribution · June 2020–June 2021</p>
+      <p>
+        Team contribution · June 2020–June 2021
+      </p>
     </section>
+
+
+    <!-- ENGINEERING REQUIREMENTS -->
+    <section>
+      <h2>Engineering Requirements</h2>
+
+      <p>
+        The primary objective was to develop an
+        electrically powered, remotely controlled
+        cargo aircraft capable of transporting a
+        payload while meeting the SAE Aero Design
+        competition requirements.
+      </p>
+
+      <p>
+        Component selection required consideration
+        of aircraft weight, available thrust,
+        electrical power consumption, battery
+        endurance, structural strength, and
+        integration constraints.
+      </p>
+
+      <table class="data-table">
+        <tbody>
+
+          <tr>
+            <th scope="row">Aircraft type</th>
+            <td>Electric RC cargo aircraft</td>
+          </tr>
+
+          <tr>
+            <th scope="row">Competition</th>
+            <td>SAE Aero Design 2021</td>
+          </tr>
+
+          <tr>
+            <th scope="row">Primary mission</th>
+            <td>Payload transportation</td>
+          </tr>
+
+          <tr>
+            <th scope="row">Propulsion</th>
+            <td>Electric motor and propeller</td>
+          </tr>
+
+          <tr>
+            <th scope="row">Control system</th>
+            <td>
+              RC receiver and servo-actuated
+              flight control surfaces
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">Power source</th>
+            <td>Rechargeable flight battery</td>
+          </tr>
+
+          <tr>
+            <th scope="row">Design considerations</th>
+            <td>
+              Payload, weight, thrust,
+              endurance, and structural safety
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+
+      <!--
+        Add original competition requirements
+        and verified aircraft specifications here.
+      -->
+    </section>
+
+
+    <!-- AIRCRAFT SYSTEM ARCHITECTURE -->
+    <section>
+      <h2>Aircraft System Architecture</h2>
+
+      <p>
+        The aircraft integrates a mechanical
+        airframe with electrical propulsion
+        and remotely controlled flight systems.
+        Each subsystem must operate together
+        to support stable flight and payload
+        transportation.
+      </p>
+
+      <p>
+        The propulsion system converts electrical
+        energy from the flight battery into
+        mechanical rotation of the propeller.
+        The avionics system receives pilot
+        commands and controls servos connected
+        to the aircraft's control surfaces.
+      </p>
+
+      <ul>
+        <li>
+          <strong>Battery:</strong>
+          Supplies electrical power to the
+          propulsion and onboard electronics.
+        </li>
+
+        <li>
+          <strong>Electronic Speed Controller (ESC):</strong>
+          Controls the motor using electrical
+          switching to regulate speed and power.
+        </li>
+
+        <li>
+          <strong>Motor and propeller:</strong>
+          Convert electrical energy into
+          mechanical thrust.
+        </li>
+
+        <li>
+          <strong>RC receiver:</strong>
+          Receives commands transmitted by
+          the pilot's remote controller.
+        </li>
+
+        <li>
+          <strong>Servos:</strong>
+          Convert electrical control commands
+          into mechanical movement of the
+          aircraft's control surfaces.
+        </li>
+
+        <li>
+          <strong>Airframe:</strong>
+          Provides structural support for
+          the propulsion system, avionics,
+          and payload.
+        </li>
+      </ul>
+
+      <!--
+        Add your aircraft system architecture diagram here.
+
+        Suggested electrical block diagram:
+
+        Flight Battery
+              |
+              +---- ESC ---- Motor ---- Propeller
+              |
+              +---- Receiver Power Supply
+                         |
+                         +---- RC Receiver
+                                  |
+                                  +---- Aileron Servo
+                                  +---- Elevator Servo
+                                  +---- Rudder Servo
+
+        Use your actual wiring and power distribution.
+      -->
+    </section>
+
+
+    <!-- PROPULSION SYSTEM SELECTION -->
+    <section>
+      <h2>Propulsion System Selection &amp; Analysis</h2>
+
+      <p>
+        Propulsion component selection required
+        balancing thrust generation, aircraft
+        weight, electrical power consumption,
+        and expected flight performance.
+      </p>
+
+      <p>
+        Motor and propeller selection were
+        closely related because propeller
+        dimensions influence motor loading,
+        rotational speed, and current draw.
+      </p>
+
+
+      <h3>1. Thrust-to-Weight Ratio</h3>
+
+      <p>
+        Thrust-to-weight ratio is used to
+        compare the thrust available from the
+        propulsion system with the total
+        aircraft weight.
+      </p>
+
+      <p class="equation">
+        Thrust-to-Weight Ratio = T / W
+      </p>
+
+      <p class="equation">
+        W = m × g
+      </p>
+
+      <p>
+        Where T is the available thrust,
+        W is the aircraft weight, m is
+        the aircraft mass, and g is
+        gravitational acceleration.
+      </p>
+
+      <p>
+        The total aircraft mass includes the
+        airframe, motor, ESC, battery, servos,
+        wiring, and carried payload.
+      </p>
+
+      <p>
+        Increasing the payload also increases
+        the required lift and may affect the
+        propulsion requirements, takeoff
+        performance, and climb capability.
+      </p>
+
+      <p>
+        Thrust-to-weight ratio provides an
+        initial sizing metric. Final propulsion
+        suitability also depends on aircraft
+        aerodynamics, drag, takeoff conditions,
+        and thrust at the relevant airspeed.
+      </p>
+
+
+      <h3>2. Motor and Propeller Selection</h3>
+
+      <p>
+        An electric motor must provide the
+        torque and rotational speed required
+        to drive the selected propeller.
+      </p>
+
+      <p>
+        Propeller diameter and pitch influence
+        the generated thrust, operating speed,
+        and load placed on the motor.
+      </p>
+
+      <p>
+        A larger or more heavily loaded
+        propeller can increase the torque
+        required from the motor and therefore
+        increase electrical current draw.
+      </p>
+
+      <p>
+        Motor and propeller selection must
+        therefore be evaluated as a combined
+        system rather than as independent
+        components.
+      </p>
+
+      <p>
+        Candidate combinations can be compared
+        using manufacturer performance data,
+        predicted thrust, current consumption,
+        and available battery voltage.
+      </p>
+
+      <!--
+        Add motor datasheet here.
+        Add selected propeller specifications.
+        Add thrust-versus-current graph if available.
+        Add photographs of the motor and propeller.
+      -->
+
+
+      <h3>3. Electrical Power Requirement</h3>
+
+      <p>
+        The electrical input power delivered
+        to the propulsion system can be
+        estimated using voltage and current.
+      </p>
+
+      <p class="equation">
+        P_electrical = V × I
+      </p>
+
+      <p>
+        Where V represents the applied voltage
+        and I represents the input current.
+      </p>
+
+      <p>
+        Electrical power is converted into
+        mechanical power through the motor,
+        with losses caused by winding resistance,
+        switching, friction, and other effects.
+      </p>
+
+      <p class="equation">
+        P_mechanical = η_motor × P_electrical
+      </p>
+
+      <p>
+        The motor efficiency and propeller
+        performance influence how effectively
+        the available battery energy is
+        converted into useful propulsion.
+      </p>
+    </section>
+
+
+    <!-- BATTERY AND ESC SIZING -->
+    <section>
+      <h2>Battery &amp; ESC Electrical Sizing</h2>
+
+      <p>
+        Battery and ESC selection required
+        ensuring that the propulsion system
+        could receive sufficient electrical
+        power without exceeding component
+        voltage and current limits.
+      </p>
+
+
+      <h3>1. Battery Voltage and Capacity</h3>
+
+      <p>
+        Battery voltage must be compatible
+        with the selected motor and ESC.
+        Battery capacity influences the
+        amount of energy available during
+        flight.
+      </p>
+
+      <p class="equation">
+        E_battery (Wh) ≈ V_nominal × Capacity (Ah)
+      </p>
+
+      <p>
+        A battery with higher energy capacity
+        may provide longer endurance, but it
+        can also add weight to the aircraft.
+      </p>
+
+      <p>
+        This creates an important tradeoff:
+        increasing battery capacity can
+        extend flight time while also
+        increasing the thrust and energy
+        required to carry the aircraft.
+      </p>
+
+
+      <h3>2. Battery Discharge Capability</h3>
+
+      <p>
+        The battery must support the maximum
+        current required by the motor and
+        other onboard electrical loads.
+      </p>
+
+      <p>
+        For a battery with a specified
+        continuous discharge C-rating,
+        the rated current limit can be
+        estimated using:
+      </p>
+
+      <p class="equation">
+        I_max = Capacity (Ah) × C_rating
+      </p>
+
+      <p>
+        The result should be compared
+        against the expected propulsion
+        current draw, while accounting
+        for component ratings, temperature,
+        and appropriate safety margins.
+      </p>
+
+
+      <h3>3. Electronic Speed Controller Selection</h3>
+
+      <p>
+        The ESC regulates the electrical
+        power delivered to the brushless
+        motor and must be compatible
+        with the battery voltage and
+        motor current requirements.
+      </p>
+
+      <p>
+        The ESC's continuous-current rating
+        should exceed the expected sustained
+        motor current, with appropriate
+        consideration for cooling and
+        short-duration peak loads.
+      </p>
+
+      <p>
+        ESC selection also requires verifying
+        motor compatibility, electrical
+        connections, and whether the
+        onboard electronics require a
+        separate regulated power supply.
+      </p>
+
+
+      <h3>4. Estimated Flight Endurance</h3>
+
+      <p>
+        Flight endurance depends on usable
+        battery capacity and average
+        electrical current consumption.
+      </p>
+
+      <p class="equation">
+        t_flight (min) ≈
+        60 × Capacity_usable (Ah) / I_average (A)
+      </p>
+
+      <p>
+        This provides an initial estimate
+        rather than an exact flight duration.
+        Actual current draw varies during
+        takeoff, climbing, cruising, and
+        maneuvering.
+      </p>
+
+      <p>
+        The estimate should account for
+        usable battery capacity and
+        appropriate reserve energy.
+      </p>
+
+      <!--
+        Add actual battery specifications.
+        Add ESC model and continuous-current rating.
+        Add measured or predicted motor current.
+        Add completed endurance calculation.
+      -->
+    </section>
+
+
+    <!-- AVIONICS AND FLIGHT CONTROL -->
+    <section>
+      <h2>Avionics &amp; Flight Control System</h2>
+
+      <p>
+        The avionics subsystem enables the
+        pilot to control the aircraft remotely
+        through a radio transmitter and receiver.
+      </p>
+
+      <p>
+        The receiver converts incoming control
+        commands into signals for the connected
+        servos and propulsion control system.
+      </p>
+
+      <p>
+        Servos translate electrical commands
+        into mechanical movement of the
+        aircraft's control surfaces.
+      </p>
+
+
+      <h3>1. Servo Selection</h3>
+
+      <p>
+        Servo selection requires consideration
+        of the torque needed to move each
+        control surface against aerodynamic
+        forces.
+      </p>
+
+      <p>
+        Required torque depends on control
+        surface geometry, aerodynamic loading,
+        linkage dimensions, and operating
+        conditions.
+      </p>
+
+      <p>
+        A simplified mechanical relationship is:
+      </p>
+
+      <p class="equation">
+        Torque = Force × Moment Arm
+      </p>
+
+      <p>
+        The selected servo must provide
+        adequate torque and movement speed
+        while remaining within the
+        aircraft's mass and electrical
+        power constraints.
+      </p>
+
+
+      <h3>2. Control Surface Integration</h3>
+
+      <p>
+        Control surfaces are mechanically
+        connected to servos through linkages.
+        Servo rotation produces the
+        movement needed to control
+        the aircraft in flight.
+      </p>
+
+      <ul>
+        <li>
+          <strong>Ailerons:</strong>
+          Control aircraft roll.
+        </li>
+
+        <li>
+          <strong>Elevator:</strong>
+          Controls aircraft pitch.
+        </li>
+
+        <li>
+          <strong>Rudder:</strong>
+          Controls aircraft yaw.
+        </li>
+      </ul>
+
+      <p>
+        Proper installation requires checking
+        servo alignment, linkage movement,
+        mechanical clearance, and control
+        surface travel.
+      </p>
+
+
+      <h3>3. Electrical Integration</h3>
+
+      <p>
+        The avionics and propulsion systems
+        must be integrated with reliable
+        power distribution, compatible
+        connectors, and secure wiring.
+      </p>
+
+      <p>
+        Electrical integration also requires
+        consideration of vibration,
+        cable routing, and accessibility
+        for inspection and maintenance.
+      </p>
+
+      <!--
+        Add avionics wiring diagram here.
+        Add RC receiver and servo photographs.
+        Add control surface linkage images.
+      -->
+    </section>
+
+
+    <!-- MANUFACTURING AND INTEGRATION -->
+    <section>
+      <h2>Manufacturing &amp; System Integration</h2>
+
+      <p>
+        The aircraft design required
+        coordination between electrical,
+        mechanical, and structural
+        subsystems during manufacturing
+        and assembly.
+      </p>
+
+      <p>
+        Integration work included checking
+        component placement, mechanical
+        clearances, and the fit between
+        the wing, fuselage, and tail.
+      </p>
+
+      <p>
+        Electrical components also needed
+        appropriate mounting locations
+        and wiring paths to support
+        reliable installation and
+        accessibility.
+      </p>
+
+      <p>
+        CAD models and physical fit checks
+        supported the evaluation of
+        assembly interfaces before
+        and during construction.
+      </p>
+
+      <!--
+        Add SOLIDWORKS assembly screenshots.
+        Add manufacturing photographs.
+        Add completed aircraft images.
+      -->
+    </section>
+
+
+    <!-- STRUCTURAL TESTING -->
+    <section>
+      <h2>Structural Testing &amp; Validation</h2>
+
+      <p>
+        Structural testing helped evaluate
+        the aircraft's ability to withstand
+        mechanical loading during operation.
+      </p>
+
+      <p>
+        Testing work included wing spar
+        load evaluation and destructive
+        testing to investigate structural
+        strength and potential failure modes.
+      </p>
+
+
+      <h3>1. Wing Spar Load Testing</h3>
+
+      <p>
+        The wing spar is a primary structural
+        component responsible for carrying
+        bending loads generated by the wing.
+      </p>
+
+      <p>
+        A controlled loading test can be
+        used to measure structural deflection
+        and investigate how the wing
+        responds to increasing applied forces.
+      </p>
+
+      <p>
+        When test loads are applied through
+        known masses, the corresponding
+        gravitational force is:
+      </p>
+
+      <p class="equation">
+        F = m × g
+      </p>
+
+      <p>
+        Where m is the applied mass and g is
+        gravitational acceleration.
+      </p>
+
+      <p>
+        The bending moment depends on
+        the applied load, its location,
+        and the structural support
+        conditions.
+      </p>
+
+      <p>
+        For a simple cantilever example
+        with a point load at the free end:
+      </p>
+
+      <p class="equation">
+        M = F × L
+      </p>
+
+      <p>
+        This simplified equation illustrates
+        the relationship between force,
+        distance, and bending moment.
+        The actual wing test requires
+        analysis of its specific fixture
+        and loading configuration.
+      </p>
+
+
+      <h3>2. Destructive Testing</h3>
+
+      <p>
+        Destructive testing involves
+        increasing the applied load
+        until structural failure occurs.
+      </p>
+
+      <p>
+        The purpose is to evaluate the
+        structure's load-bearing capability,
+        observe its failure behavior,
+        and identify possible weaknesses.
+      </p>
+
+      <p>
+        Test observations can help guide
+        improvements to spar dimensions,
+        material selection, joints,
+        or structural reinforcement.
+      </p>
+
+
+      <h3>3. Evaluating Structural Margins</h3>
+
+      <p>
+        Structural capability can be
+        compared with a specified design
+        load to evaluate the available
+        strength margin.
+      </p>
+
+      <p class="equation">
+        Factor of Safety =
+        Failure Load / Design Load
+      </p>
+
+      <p>
+        This relationship is appropriate
+        when the loads are defined and
+        the failure mode and test
+        conditions are relevant to
+        the design requirement.
+      </p>
+
+      <p>
+        The actual factor of safety
+        should be calculated using
+        recorded test measurements
+        and the applicable design loads.
+      </p>
+
+      <!--
+        Add wing spar test photos.
+        Add load-versus-deflection data.
+        Add destructive test results.
+        Add photographs of failure location.
+      -->
+    </section>
+
+
+    <!-- DESIGN TRADEOFFS -->
+    <section>
+      <h2>Design Considerations &amp; Tradeoffs</h2>
+
+
+      <h3>Payload Capacity vs. Aircraft Weight</h3>
+
+      <p>
+        Maximizing cargo capacity requires
+        careful management of the aircraft's
+        total mass.
+      </p>
+
+      <p>
+        A heavier structure may provide
+        additional strength but can also
+        reduce the mass available for payload
+        and increase the required lift.
+      </p>
+
+
+      <h3>Thrust vs. Electrical Consumption</h3>
+
+      <p>
+        Higher propulsion output can
+        improve takeoff and climb capability,
+        but typically requires increased
+        electrical power.
+      </p>
+
+      <p>
+        The motor and propeller combination
+        must balance available thrust,
+        current consumption, component
+        limits, and overall efficiency.
+      </p>
+
+
+      <h3>Battery Capacity vs. Endurance</h3>
+
+      <p>
+        Increasing battery capacity can
+        provide additional energy for flight.
+        However, the added battery mass
+        increases aircraft weight.
+      </p>
+
+      <p>
+        Battery selection therefore requires
+        balancing energy availability
+        against weight and payload constraints.
+      </p>
+
+
+      <h3>Structural Strength vs. Mass</h3>
+
+      <p>
+        Structural components must be
+        strong enough to withstand
+        expected loading conditions
+        without adding unnecessary weight.
+      </p>
+
+      <p>
+        Wing spar testing helps evaluate
+        the relationship between structural
+        strength, loading, and material usage.
+      </p>
+    </section>
+
+
+    <!-- ENGINEERING TAKEAWAYS -->
+    <section>
+      <h2>Engineering Takeaways</h2>
+
+      <p>
+        This project provided practical
+        experience in integrating electrical
+        and mechanical systems within
+        a multidisciplinary aircraft design.
+      </p>
+
+      <p>
+        Propulsion selection demonstrated
+        how motor characteristics, propeller
+        loading, battery limitations,
+        and aircraft weight influence
+        one another.
+      </p>
+
+      <p>
+        Avionics integration required
+        consideration of electrical
+        compatibility, mechanical linkages,
+        and component placement.
+      </p>
+
+      <p>
+        Structural testing reinforced
+        the importance of evaluating
+        engineering assumptions through
+        physical measurements and
+        identifying potential failure modes.
+      </p>
+
+      <p>
+        Overall, the project strengthened
+        my understanding of component
+        selection, electrical power sizing,
+        subsystem integration, manufacturing,
+        and engineering validation.
+      </p>
+    </section>
+
   </main>
+
 </body>
 </html>
