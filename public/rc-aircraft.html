@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -57,7 +57,25 @@
       background-size: 48px 48px, 48px 48px, cover;
       background-attachment: fixed;
     }
-  </style>
+      :root, :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #082536;
+      --text: #e7fbff;
+      --line: #398ba0;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #ffffff;
+      --text: #102e46;
+      --line: #164c6b;
+    }
+    :root[data-theme="light"] body {
+      background-color: var(--bg);
+      background-image: linear-gradient(#174b6918 1px, transparent 1px), linear-gradient(90deg, #174b6918 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    :root[data-theme="light"] a:focus-visible { outline-color: #164c6b; }
+</style>
   <script>
     try {
       document.documentElement.dataset.theme = localStorage.getItem('fanny-pcb-theme') || 'light';
