@@ -166,7 +166,7 @@
       document.documentElement.dataset.theme =
         localStorage.getItem('fanny-pcb-theme') || 'light';
     } catch {
-      /* Use the default theme when storage is unavailable. */
+      /* Use default theme when storage is unavailable. */
     }
   </script>
 </head>
@@ -370,30 +370,46 @@
     <section>
       <h2>Aircraft Configuration &amp; Design Decisions</h2>
 
+
+      <!-- BIPLANE DECISION -->
       <h3>1. Why a Biplane Configuration?</h3>
 
       <p>
         The team selected a biplane configuration
-        to provide greater lifting area within
-        the competition's wingspan restriction.
-        This arrangement supported the goal of
-        carrying a large payload while maintaining
-        a relatively short wingspan.
+        instead of a conventional monoplane to
+        maximize payload capacity while meeting
+        the SAE Aero Design competition's
+        wingspan restriction.
       </p>
 
       <p>
-        The wing design uses the Eppler 423 airfoil,
-        which was evaluated against the Selig 1223.
-        Although the Selig 1223 offered a higher
-        maximum lift coefficient in the team's
-        analysis, its thin trailing edge presented
-        manufacturing and durability concerns.
+        The competition scoring system rewarded
+        higher payload capacity while penalizing
+        larger wingspans and longer cargo bays.
+        A biplane configuration allowed the
+        aircraft to incorporate two lifting
+        surfaces within a compact 8-foot wingspan,
+        providing additional wing area without
+        exceeding the competition's 10-foot limit.
       </p>
 
       <p>
-        The Eppler 423 was selected as a
-        compromise between high-lift performance
-        and manufacturing practicality.
+        The selected configuration provided a total
+        wing planform area of 26.67 ft², supporting
+        the team's objective of generating sufficient
+        lift for a cargo-carrying aircraft while
+        minimizing its overall dimensions.
+      </p>
+
+
+      <h3>Wing Arrangement &amp; Aerodynamic Considerations</h3>
+
+      <p>
+        One challenge of a biplane configuration
+        is aerodynamic interference between the
+        upper and lower wings. The team addressed
+        this through careful consideration of
+        wing spacing, stagger, and incidence angles.
       </p>
 
       <table class="data-table">
@@ -404,23 +420,13 @@
           </tr>
 
           <tr>
-            <th scope="row">Wing airfoil</th>
-            <td>Eppler 423</td>
-          </tr>
-
-          <tr>
             <th scope="row">Wingspan</th>
             <td>8 ft</td>
           </tr>
 
           <tr>
-            <th scope="row">Total wing planform area</th>
+            <th scope="row">Total wing area</th>
             <td>26.67 ft²</td>
-          </tr>
-
-          <tr>
-            <th scope="row">Wing stagger</th>
-            <td>10 in</td>
           </tr>
 
           <tr>
@@ -429,17 +435,107 @@
           </tr>
 
           <tr>
-            <th scope="row">Wing decalage</th>
+            <th scope="row">Positive stagger</th>
+            <td>10 in</td>
+          </tr>
+
+          <tr>
+            <th scope="row">Decalage</th>
             <td>2.5°</td>
           </tr>
         </tbody>
       </table>
 
-      <!-- Add CAD illustration of the biplane here -->
-      <!-- Add Eppler 423 airfoil comparison graph here -->
+      <p>
+        The 10-inch positive stagger positions
+        the upper wing ahead of the lower wing,
+        helping reduce aerodynamic interference
+        between the two lifting surfaces.
+      </p>
+
+      <p>
+        A 2.5-degree decalage angle was
+        incorporated to influence the stall
+        sequence, with the upper wing intended
+        to stall before the lower wing.
+      </p>
+
+      <p>
+        Although the biplane arrangement introduced
+        additional structural and aerodynamic
+        complexity, it offered a practical
+        compromise between lift generation,
+        payload capacity, and competition
+        scoring requirements.
+      </p>
+
+      <!--
+        Add your SOLIDWORKS side-view image here.
+
+        Suggested annotations:
+        - 8 ft wingspan
+        - 16.7 in wing gap
+        - 10 in positive stagger
+        - 2.5 degree decalage
+      -->
 
 
-      <h3>2. Wingtip and Flight Control Design</h3>
+      <!-- AIRFOIL SELECTION -->
+      <h3>2. Airfoil Selection</h3>
+
+      <p>
+        The team evaluated two cambered airfoils,
+        Eppler 423 and Selig 1223, to support
+        the short takeoff distance and high
+        payload requirements.
+      </p>
+
+      <p>
+        At a Reynolds number of 500,000,
+        the Selig 1223 demonstrated a higher
+        maximum lift coefficient in the
+        team's aerodynamic analysis.
+      </p>
+
+      <p>
+        However, its thin trailing edge
+        presented manufacturing and durability
+        concerns based on previous project
+        experience.
+      </p>
+
+      <p>
+        The Eppler 423 airfoil was selected
+        as a compromise between high-lift
+        performance and manufacturing
+        practicality.
+      </p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Airfoil</th>
+            <th scope="col">Maximum lift coefficient</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Eppler 423</td>
+            <td>2.019</td>
+          </tr>
+
+          <tr>
+            <td>Selig 1223</td>
+            <td>2.352</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Add airfoil comparison graph here -->
+
+
+      <!-- WINGTIP -->
+      <h3>3. Wingtip &amp; Flight Control Design</h3>
 
       <p>
         The team incorporated Hoerner-style
@@ -456,10 +552,11 @@
         and roll control.
       </p>
 
-      <!-- Add wingtip CAD model here -->
+      <!-- Add Hoerner wingtip CAD model here -->
 
 
-      <h3>3. Cargo Bay Design</h3>
+      <!-- CARGO BAY -->
+      <h3>4. Cargo Bay Design</h3>
 
       <p>
         The cargo bay was designed to accommodate
@@ -558,8 +655,8 @@
         Add Figure 9 from the original report:
         Schematic Circuit Diagram of Control System.
 
-        Confirm actual voltage regulation and
-        wiring before publishing a revised schematic.
+        Verify voltage regulation and wiring
+        before publishing a revised schematic.
       -->
     </section>
 
@@ -669,7 +766,7 @@
       </p>
 
       <!-- Add original propeller comparison chart -->
-      <!-- Add selected motor and propeller photographs -->
+      <!-- Add motor and propeller photographs -->
 
 
       <h3>3. Electrical Power Calculation</h3>
@@ -751,8 +848,6 @@
       </p>
 
       <p>
-        Thrust-to-weight ratio is one
-        consideration in propulsion sizing.
         Actual takeoff and climb capability
         also depend on lift, drag, velocity,
         and runway conditions.
@@ -760,7 +855,7 @@
     </section>
 
 
-    <!-- AVIONICS AND SERVO SELECTION -->
+    <!-- AVIONICS -->
     <section>
       <h2>Avionics &amp; Flight Control</h2>
 
@@ -832,12 +927,9 @@
       </p>
 
       <!--
-        Engineering review:
-        The report lists a 99.4 oz-in rudder
-        requirement and a 94.43 oz-in
-        HS-625MG stall torque at 6 V.
-        Verify this selection and the actual
-        servo supply arrangement.
+        Verify the rudder servo selection:
+        Reported rudder requirement = 99.4 oz-in
+        Reported HS-625MG stall torque = 94.43 oz-in
       -->
 
 
@@ -860,12 +952,12 @@
         ranges without interference.
       </p>
 
-      <!-- Add servo installation photos -->
+      <!-- Add servo installation photographs -->
       <!-- Add control-surface linkage diagrams -->
     </section>
 
 
-    <!-- FLIGHT PERFORMANCE ANALYSIS -->
+    <!-- FLIGHT PERFORMANCE -->
     <section>
       <h2>Flight Performance Analysis</h2>
 
@@ -907,7 +999,7 @@
           </tr>
 
           <tr>
-            <th scope="row">Estimated maximum lift coefficient</th>
+            <th scope="row">Estimated max lift coefficient</th>
             <td>2.733</td>
           </tr>
 
@@ -1056,7 +1148,7 @@
       </p>
 
       <!--
-        Add your actual wing spar load test photos.
+        Add actual wing spar load test photos.
         Add recorded test loads and observations.
         Do not label simulated deflection as
         a measured load-test result.
@@ -1086,7 +1178,7 @@
         expected flight loads.
       </p>
 
-      <!-- Add SOLIDWORKS spar simulation screenshots -->
+      <!-- Add SOLIDWORKS simulation screenshots -->
     </section>
 
 
@@ -1119,7 +1211,7 @@
         tighter-fitting connections.
       </p>
 
-      <!-- Add photos of laser-cut ribs and bulkheads -->
+      <!-- Add laser-cutting photographs -->
 
 
       <h3>2. Airframe Assembly</h3>
@@ -1170,7 +1262,7 @@
         mechanical connections.
       </p>
 
-      <!-- Add MonoKote application photos -->
+      <!-- Add MonoKote application photographs -->
     </section>
 
 
@@ -1221,6 +1313,24 @@
         manufacturing complexity
         also influenced the final
         airfoil choice.
+      </p>
+
+
+      <h3>Biplane Lift vs. Structural Complexity</h3>
+
+      <p>
+        The biplane configuration provided
+        additional lifting area while
+        keeping the wingspan relatively
+        short, supporting the competition's
+        payload and scoring objectives.
+      </p>
+
+      <p>
+        However, the arrangement required
+        additional structural integration
+        and consideration of aerodynamic
+        interference between the two wings.
       </p>
 
 
@@ -1294,12 +1404,11 @@
 
     <!-- TECHNICAL REPORT -->
     <!--
-      To add your design report later,
-      upload a compressed PDF to your
-      website repository and insert:
+      To add your original design report:
 
       <section>
         <h2>Technical Design Report</h2>
+
         <p>
           <a href="AE21_Final_Design_Report.pdf">
             View the full design report
@@ -1307,8 +1416,8 @@
         </p>
       </section>
 
-      Make sure the uploaded filename
-      matches the href.
+      Upload the PDF using the same
+      filename as the href above.
     -->
 
   </main>
