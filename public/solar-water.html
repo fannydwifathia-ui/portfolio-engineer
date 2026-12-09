@@ -4,8 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Solar-powered water access project by Fanny Dwifathia.">
+  <meta name="description" content="Solar-powered water access engineering project by Fanny Dwifathia.">
   <title>Solar-powered water access | Fanny Dwifathia</title>
+
   <style>
     :root {
       color-scheme: dark;
@@ -34,7 +35,8 @@
       background-size: 48px 48px, 48px 48px, cover;
       background-attachment: fixed;
       color: var(--text);
-      font: 1rem/1.65 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font: 1rem/1.65 -apple-system, BlinkMacSystemFont,
+            'Segoe UI', sans-serif;
     }
 
     nav {
@@ -74,7 +76,9 @@
       margin-bottom: 1.25rem;
     }
 
-    figure { margin: 0; }
+    figure {
+      margin: 0;
+    }
 
     figure img {
       display: block;
@@ -82,12 +86,23 @@
       height: auto;
     }
 
-    figcaption { margin-top: .5rem; }
+    figcaption {
+      margin-top: .5rem;
+    }
 
-    section { margin-top: 2.5rem; }
+    section {
+      margin-top: 2.5rem;
+    }
 
     h2 {
       font-size: 1.5rem;
+      margin-bottom: .5rem;
+    }
+
+    /* Subheadings for engineering analysis */
+    h3 {
+      font-size: 1.1rem;
+      margin-top: 1.75rem;
       margin-bottom: .5rem;
     }
 
@@ -96,7 +111,37 @@
       padding-left: 1.3rem;
     }
 
-    li + li { margin-top: .4rem; }
+    li + li {
+      margin-top: .4rem;
+    }
+
+    /* Engineering equations */
+    .equation {
+      font-family: var(--mono);
+      font-size: .9rem;
+      line-height: 1.8;
+      margin: 1rem 0;
+      overflow-wrap: anywhere;
+    }
+
+    /* Engineering data table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: .75rem .5rem;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      font-weight: 600;
+    }
 
     .video {
       display: block;
@@ -132,18 +177,21 @@
 
   <main>
 
-    <!-- PROJECT TITLE AND INTRODUCTION -->
+    <!-- PROJECT TITLE -->
     <header>
       <p class="status">Solar Chapter · 2022–2023</p>
+
       <h1>Water for Bisesmus</h1>
 
       <p>
         Water for Bisesmus was an international Solar Chapter
-        engineering project that developed a solar-powered water
-        pumping and distribution system to improve access to clean
-        water for 852 residents in East Nusa Tenggara, Indonesia.
+        engineering project that developed a solar-powered
+        water pumping and distribution system to improve
+        access to clean water for 852 residents in
+        East Nusa Tenggara, Indonesia.
       </p>
     </header>
+
 
     <!-- SYSTEM ILLUSTRATION -->
     <figure>
@@ -153,8 +201,12 @@
         height="821"
         alt="Diagram of the solar-powered water system showing solar panels, a pump, lower and upper reservoirs, and distribution to two hamlets."
       >
-      <figcaption>Solar-powered water system overview</figcaption>
+
+      <figcaption>
+        Solar-powered water system overview
+      </figcaption>
     </figure>
+
 
     <!-- OVERVIEW -->
     <section>
@@ -186,6 +238,7 @@
       </p>
     </section>
 
+
     <!-- MY ROLE -->
     <section>
       <h2>My Role – Project Lead</h2>
@@ -214,8 +267,518 @@
         </li>
       </ul>
 
-      <p>Team contribution · October 2022–December 2023</p>
+      <p>
+        Team contribution · October 2022–December 2023
+      </p>
     </section>
+
+
+    <!-- ENGINEERING REQUIREMENTS -->
+    <section>
+      <h2>Engineering Requirements</h2>
+
+      <p>
+        The primary engineering objective was to develop
+        a renewable-energy-powered water distribution
+        system capable of transporting water from its
+        source to an elevated reservoir. The system
+        needed to account for daily water demand,
+        geographic elevation, pipeline losses, and
+        variations in available solar energy.
+      </p>
+
+      <table class="data-table">
+        <tbody>
+          <tr>
+            <th scope="row">Population served</th>
+            <td>852 residents</td>
+          </tr>
+
+          <tr>
+            <th scope="row">Projected water demand</th>
+            <td>65,000 L/day</td>
+          </tr>
+
+          <tr>
+            <th scope="row">Power source</th>
+            <td>Solar photovoltaic array</td>
+          </tr>
+
+          <tr>
+            <th scope="row">Solar array capacity</th>
+            <td>5.5 kWp</td>
+          </tr>
+
+          <tr>
+            <th scope="row">PV configuration</th>
+            <td>5S2P</td>
+          </tr>
+
+          <tr>
+            <th scope="row">Water distribution</th>
+            <td>Elevated storage and gravity-fed pipelines</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+
+    <!-- SYSTEM ARCHITECTURE -->
+    <section>
+      <h2>System Architecture</h2>
+
+      <p>
+        The system integrates solar power generation,
+        electrical pump control, mechanical pumping,
+        water storage, and gravity-driven distribution.
+      </p>
+
+      <p>
+        During daylight hours, the photovoltaic panels
+        generate DC electricity for the solar pump
+        controller. The controller operates the water
+        pump according to the available power and the
+        pump's electrical requirements.
+      </p>
+
+      <p>
+        Water is transported to an elevated reservoir
+        and subsequently distributed through pipelines
+        to the village outlets. Elevated storage helps
+        separate the timing of water production from
+        the timing of water consumption.
+      </p>
+
+      <ul>
+        <li>
+          <strong>Solar panels:</strong>
+          Generate electrical energy from sunlight.
+        </li>
+
+        <li>
+          <strong>Pump controller:</strong>
+          Manages electrical power delivered to the pump.
+        </li>
+
+        <li>
+          <strong>Water pump:</strong>
+          Converts electrical energy into hydraulic energy
+          to transport water uphill.
+        </li>
+
+        <li>
+          <strong>Elevated reservoir:</strong>
+          Stores water for distribution when the pump
+          is not operating.
+        </li>
+
+        <li>
+          <strong>Distribution pipelines:</strong>
+          Deliver water to village outlets using gravity.
+        </li>
+      </ul>
+
+      <!-- Add a system architecture diagram here later -->
+    </section>
+
+
+    <!-- SOLAR PANEL SELECTION -->
+    <section>
+      <h2>Solar Panel Selection &amp; Electrical Sizing</h2>
+
+      <p>
+        The photovoltaic array consists of ten
+        550 Wp solar panels, providing a combined
+        rated capacity of 5.5 kWp. The panels are
+        connected in a 5S2P configuration, with five
+        modules connected in series per string and
+        two strings connected in parallel.
+      </p>
+
+      <h3>1. Total Solar Array Power</h3>
+
+      <p>
+        The total rated power is calculated by
+        multiplying the number of panels by the
+        rated power of each module.
+      </p>
+
+      <p class="equation">
+        P_array = N × P_panel
+      </p>
+
+      <p class="equation">
+        P_array = 10 × 550 Wp = 5,500 Wp
+      </p>
+
+      <p>
+        The resulting array has a peak rated
+        capacity of <strong>5.5 kWp</strong>
+        under standard test conditions.
+        Actual power production depends on
+        solar irradiance, cell temperature,
+        and system losses.
+      </p>
+
+
+      <h3>2. Series and Parallel Configuration</h3>
+
+      <p>
+        Five panels are connected in series to
+        increase the operating voltage supplied
+        to the pump controller. A second identical
+        string is connected in parallel to increase
+        the available current.
+      </p>
+
+      <p class="equation">
+        V_array,mp = 5 × V_panel,mp
+      </p>
+
+      <p class="equation">
+        I_array,mp = 2 × I_panel,mp
+      </p>
+
+      <p>
+        This arrangement provides a balance between
+        array voltage and current. Final electrical
+        compatibility must be verified against the
+        selected controller's input-voltage range,
+        maximum current rating, and the solar
+        panels' datasheet specifications.
+      </p>
+
+      <!-- Add 5S2P wiring diagram here later -->
+
+
+      <h3>3. Why Ten Solar Panels?</h3>
+
+      <p>
+        Solar array sizing requires evaluating the
+        electrical power needed by the pumping
+        system and the available solar energy at
+        the installation site.
+      </p>
+
+      <p>
+        The design uses ten 550 Wp panels to provide
+        5.5 kWp of rated generating capacity.
+        The 5S2P configuration determines the
+        corresponding operating voltage and
+        current characteristics.
+      </p>
+
+      <p>
+        To establish whether ten panels provide
+        sufficient capacity, the array must be
+        evaluated against the pump's electrical
+        requirements and predicted water production
+        under different solar conditions.
+      </p>
+
+      <p>
+        Comparing alternative array sizes would
+        further establish whether the selected
+        configuration offers an appropriate balance
+        of system performance, electrical
+        compatibility, and cost.
+      </p>
+
+      <!-- Add solar panel datasheet and sizing comparisons here -->
+    </section>
+
+
+    <!-- PUMP SELECTION -->
+    <section>
+      <h2>Water Pump Selection &amp; Hydraulic Analysis</h2>
+
+      <p>
+        Pump selection required evaluating the
+        water volume to be delivered, the elevation
+        difference between the water source and
+        the upper reservoir, and the pressure
+        losses caused by the pipeline.
+      </p>
+
+
+      <h3>1. Required Flow Rate</h3>
+
+      <p>
+        The projected daily water demand was
+        65,000 liters, equivalent to
+        65 cubic meters per day.
+      </p>
+
+      <p class="equation">
+        V_daily = 65,000 L/day = 65 m³/day
+      </p>
+
+      <p>
+        The average required pumping flow rate
+        depends on the number of effective
+        pumping hours available each day.
+      </p>
+
+      <p class="equation">
+        Q_required = V_daily / t_pumping
+      </p>
+
+      <p>
+        Because solar irradiance changes throughout
+        the day, pump flow is not constant.
+        The expected daily delivery must therefore
+        be calculated from the pump's variable
+        hourly performance rather than assuming
+        continuous operation at maximum flow.
+      </p>
+
+
+      <h3>2. Total Dynamic Head</h3>
+
+      <p>
+        Total dynamic head (TDH) represents the
+        hydraulic head the pump must overcome
+        to transport water from its source
+        to the elevated reservoir.
+      </p>
+
+      <p class="equation">
+        TDH = H_static + H_friction + H_minor
+      </p>
+
+      <ul>
+        <li>
+          <strong>Static head:</strong>
+          Vertical elevation difference between
+          the source water level and delivery level.
+        </li>
+
+        <li>
+          <strong>Friction head:</strong>
+          Energy lost as water flows through the pipes.
+        </li>
+
+        <li>
+          <strong>Minor losses:</strong>
+          Additional losses caused by valves,
+          elbows, and fittings.
+        </li>
+      </ul>
+
+      <p>
+        These parameters are essential for identifying
+        a pump capable of delivering the required
+        flow at the actual installation conditions.
+      </p>
+
+
+      <h3>3. Hydraulic Power Requirement</h3>
+
+      <p>
+        The hydraulic power required to lift
+        water can be estimated using:
+      </p>
+
+      <p class="equation">
+        P_hydraulic = ρ × g × Q × TDH
+      </p>
+
+      <p>
+        Where ρ is the water density,
+        g is gravitational acceleration,
+        Q is the volumetric flow rate in m³/s,
+        and TDH is the total dynamic head in meters.
+      </p>
+
+      <p>
+        The electrical input requirement is higher
+        than the hydraulic output because of
+        losses in the motor, pump, and controller.
+      </p>
+
+      <p class="equation">
+        P_electrical ≈ P_hydraulic / η_total
+      </p>
+
+      <p>
+        These calculations help determine
+        whether a candidate pump and the
+        available solar array can provide
+        the desired water delivery.
+      </p>
+
+      <!-- Add actual TDH calculation and pump datasheet here -->
+      <!-- Add manufacturer pump performance curve here -->
+    </section>
+
+
+    <!-- SIMULATION AND VALIDATION -->
+    <section>
+      <h2>Simulation &amp; Performance Evaluation</h2>
+
+      <p>
+        LORENTZ PumpScanner was used to estimate
+        water production under changing solar
+        conditions. The simulation helped evaluate
+        hourly pumping behavior and seasonal
+        differences in expected water delivery.
+      </p>
+
+      <h3>Simulated Water Production</h3>
+
+      <table class="data-table">
+        <tbody>
+          <tr>
+            <th scope="row">Daily design target</th>
+            <td>65,000 L/day</td>
+          </tr>
+
+          <tr>
+            <th scope="row">Average simulated output</th>
+            <td>59,000 L/day</td>
+          </tr>
+
+          <tr>
+            <th scope="row">Lowest monthly average (January)</th>
+            <td>51,000 L/day</td>
+          </tr>
+
+          <tr>
+            <th scope="row">Highest monthly average (August–September)</th>
+            <td>65,000 L/day</td>
+          </tr>
+
+          <tr>
+            <th scope="row">Peak hourly flow</th>
+            <td>7.2 m³/hour</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        The simulation predicted average daily
+        water production of approximately
+        59,000 liters, with higher output
+        during August and September and
+        lower output during January.
+      </p>
+
+      <p>
+        These results demonstrate that water
+        production is influenced by solar
+        availability and varies throughout
+        the year.
+      </p>
+
+      <!-- Add original LORENTZ monthly output chart here -->
+      <!-- Add original hourly flow chart here -->
+
+
+      <h3>Performance Against Design Target</h3>
+
+      <p>
+        The predicted average daily production
+        can be compared with the projected
+        demand of 65,000 liters per day.
+      </p>
+
+      <p class="equation">
+        Performance = (59,000 / 65,000) × 100%
+      </p>
+
+      <p class="equation">
+        Performance ≈ 90.8%
+      </p>
+
+      <p>
+        The simulation achieved approximately
+        90.8% of the daily design target on
+        an annual-average basis, representing
+        a shortfall of approximately
+        6,000 liters per day.
+      </p>
+
+      <p>
+        This comparison highlights the need
+        to evaluate the system against
+        periods of lower solar production,
+        rather than relying only on
+        peak operating conditions.
+      </p>
+
+      <p>
+        These figures are simulated performance
+        estimates, not measurements from
+        the installed system.
+      </p>
+    </section>
+
+
+    <!-- DESIGN CONSIDERATIONS -->
+    <section>
+      <h2>Design Considerations &amp; Tradeoffs</h2>
+
+      <h3>Variable Solar Energy</h3>
+
+      <p>
+        Solar-powered pumps do not operate
+        at a fixed output throughout the day.
+        Lower sunlight reduces available
+        electrical energy and can decrease
+        pump flow.
+      </p>
+
+      <p>
+        The system addresses this variability
+        through an elevated reservoir, allowing
+        water to be stored during periods of
+        active pumping and distributed by
+        gravity when the pump is unavailable.
+      </p>
+
+
+      <h3>Seasonal Performance</h3>
+
+      <p>
+        The simulation identified differences
+        in predicted daily water production
+        across the year. Although the
+        highest-production months approached
+        the design target, the lowest-production
+        month delivered substantially less.
+      </p>
+
+      <p>
+        Reservoir storage helps manage short-term
+        differences between water production
+        and consumption. However, a sustained
+        production shortfall would require
+        additional evaluation of the system's
+        generating capacity, pumping performance,
+        demand assumptions, or supplemental supply.
+      </p>
+
+
+      <h3>System-Level Engineering</h3>
+
+      <p>
+        This project demonstrated how electrical,
+        mechanical, and hydraulic design decisions
+        affect one another. Solar panel sizing
+        influences available pump power, while
+        pump performance, elevation, and pipeline
+        resistance determine how much water
+        can be delivered.
+      </p>
+
+      <p>
+        The simulation provided a way to compare
+        expected system performance against the
+        water demand target and identify
+        limitations before relying on the design.
+      </p>
+    </section>
+
 
     <!-- PROJECT VIDEO -->
     <section>
@@ -236,6 +799,7 @@
         </a>
       </p>
     </section>
+
 
     <!-- PROJECT REPORT -->
     <section>
