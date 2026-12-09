@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electric cargo aircraft | Fanny Dwifathia</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #69e4ff;
+      --text: #043039;
+      --line: #227b8f;
+      --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #053641;
+      --text: #f4fdff;
+      --line: #499bad;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0 auto;
+      max-width: 64rem;
+      padding: 2rem clamp(1.25rem, 5vw, 4rem) 4rem;
+      background: var(--bg);
+      color: var(--text);
+      font: 1rem/1.65 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    nav { padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+    a { color: inherit; font: .875rem var(--mono); text-underline-offset: .25em; }
+    header { margin: clamp(2.5rem, 6vw, 5rem) 0 2rem; }
+    .status, figcaption { font: .8rem/1.6 var(--mono); }
+    h1 { margin: .25em 0; font-size: clamp(2.5rem, 7vw, 4.75rem); line-height: 1.05; letter-spacing: -.05em; }
+    header p:last-child { max-width: 48ch; font-size: 1.2rem; }
+    figure { margin: 0; }
+    figure img { display: block; width: 100%; height: auto; background: #103942; }
+    figcaption { margin-top: .5rem; }
+    section { max-width: 65ch; margin-top: 2.5rem; }
+    h2 { font-size: 1.5rem; margin-bottom: .5rem; }
+    ul { margin-top: .5rem; padding-left: 1.3rem; }
+    li + li { margin-top: .4rem; }
+
+    :root {
+      color-scheme: dark;
+      --bg: #03121e;
+      --text: #e7fbff;
+      --line: #23758d;
+    }
+    :root[data-theme="light"] {
+      --bg: #082536;
+      --text: #e7fbff;
+      --line: #398ba0;
+    }
+    body {
+      background-image: linear-gradient(#3ce7ff18 1px, transparent 1px), linear-gradient(90deg, #3ce7ff18 1px, transparent 1px), radial-gradient(ellipse at top, #12536a, transparent 65%);
+      background-size: 48px 48px, 48px 48px, cover;
+      background-attachment: fixed;
+    }
+  </style>
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('fanny-pcb-theme') || 'light';
+    } catch { /* Use the default theme when storage is unavailable. */ }
+  </script>
+</head>
+<body>
+  <nav aria-label="Portfolio"><a href="index.html#cargo-aircraft">← Back to projects</a></nav>
+  <main>
+    <header>
+      <p class="status">SAE Aero Design · 2020–2021</p>
+      <h1>Electric cargo aircraft</h1>
+      <p>Avionics and propulsion selection, electrical sizing, manufacturing, and structural testing for an RC cargo plane.</p>
+    </header>
+    <figure>
+      <img src="cargo-aircraft.png" width="1614" height="895" alt="Technical illustration of a cargo aircraft with its airframe, wings, tail, and landing gear.">
+      <figcaption>Cargo aircraft · Concept illustration</figcaption>
+    </figure>
+    <section>
+      <h2>My role</h2>
+      <p>Avionics &amp; Propulsion Lead, with manufacturing and test contributions on a university team.</p>
+      <h2>Engineering contributions</h2>
+      <ul>
+        <li>Selected motor, propeller, ESC, servos, and battery within payload constraints.</li>
+        <li>Performed thrust-to-weight and electrical power sizing for current and endurance.</li>
+        <li>Supported assembly and fit checks across wing, fuselage, and tail interfaces.</li>
+        <li>Conducted wing spar load and destructive testing to evaluate structural margins.</li>
+      </ul>
+      <p>Team contribution · June 2020–June 2021</p>
+    </section>
+  </main>
+</body>
+</html>
