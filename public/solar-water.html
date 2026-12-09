@@ -14,25 +14,49 @@
       --line: #23758d;
       --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
     }
-    :root[data-theme="light"] { --bg: #082536; --line: #398ba0; }
+    :root[data-theme="light"] {
+      --bg: #082536;
+      --line: #398ba0;
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0 auto;
       max-width: 64rem;
       padding: 2rem clamp(1.25rem, 5vw, 4rem) 4rem;
       background-color: var(--bg);
-      background-image: linear-gradient(#3ce7ff18 1px, transparent 1px), linear-gradient(90deg, #3ce7ff18 1px, transparent 1px), radial-gradient(ellipse at top, #12536a, transparent 65%);
+      background-image:
+        linear-gradient(#3ce7ff18 1px, transparent 1px),
+        linear-gradient(90deg, #3ce7ff18 1px, transparent 1px),
+        radial-gradient(ellipse at top, #12536a, transparent 65%);
       background-size: 48px 48px, 48px 48px, cover;
       background-attachment: fixed;
       color: var(--text);
       font: 1rem/1.65 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
-    nav { padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
-    a { color: inherit; text-underline-offset: .25em; }
-    nav a, .status, figcaption { font: .8rem/1.6 var(--mono); }
-    a:focus-visible { outline: 2px solid #54edff; outline-offset: 5px; }
-    header { margin: clamp(2.5rem, 6vw, 5rem) 0 2rem; }
-    h1 { margin: .25em 0; font-size: clamp(2.5rem, 7vw, 4.75rem); line-height: 1.05; letter-spacing: -.05em; }
+    nav {
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    a {
+      color: inherit;
+      text-underline-offset: .25em;
+    }
+    nav a, .status, figcaption {
+      font: .8rem/1.6 var(--mono);
+    }
+    a:focus-visible {
+      outline: 2px solid #54edff;
+      outline-offset: 5px;
+    }
+    header {
+      margin: clamp(2.5rem, 6vw, 5rem) 0 2rem;
+    }
+    h1 {
+      margin: .25em 0;
+      font-size: clamp(2.5rem, 7vw, 4.75rem);
+      line-height: 1.05;
+      letter-spacing: -.05em;
+    }
     header p:not(.status) {
       max-width: 70ch;
       font-size: 1rem;
@@ -40,87 +64,166 @@
       margin-bottom: 1.25rem;
     }
     figure { margin: 0; }
-    figure img { display: block; width: 100%; height: auto; }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
     figcaption { margin-top: .5rem; }
     section { margin-top: 2.5rem; }
-    h2 { font-size: 1.5rem; margin-bottom: .5rem; }
-    ul { margin-top: .5rem; padding-left: 1.3rem; }
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: .5rem;
+    }
+    ul {
+      margin-top: .5rem;
+      padding-left: 1.3rem;
+    }
     li + li { margin-top: .4rem; }
-    .video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); }
-    .report { display: block; width: 100%; height: min(75vh, 900px); min-height: 420px; border: 1px solid var(--line); background: #fff; }
+    .video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--line);
+    }
+    .report {
+      display: block;
+      width: 100%;
+      height: min(75vh, 900px);
+      min-height: 420px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
   </style>
+
   <script>
     try {
-      document.documentElement.dataset.theme = localStorage.getItem('fanny-pcb-theme') || 'light';
-    } catch { /* Use the default theme when storage is unavailable. */ }
+      document.documentElement.dataset.theme =
+        localStorage.getItem('fanny-pcb-theme') || 'light';
+    } catch {
+      /* Use the default theme when storage is unavailable. */
+    }
   </script>
 </head>
+
 <body>
-  <nav aria-label="Portfolio"><a href="index.html#solar-water">← Back to projects</a></nav>
+  <nav aria-label="Portfolio">
+    <a href="index.html#solar-water">← Back to projects</a>
+  </nav>
+
   <main>
+
+    <!-- PROJECT TITLE -->
     <header>
       <p class="status">Solar Chapter · 2022–2023</p>
       <h1>Water for Bisesmus</h1>
-
-      <p>
-        The <strong>Water for Bisesmus</strong> project aimed to
-        provide sustainable access to clean water for 852 residents
-        of Bisesmus Village in East Nusa Tenggara, Indonesia.
-      </p>
-
-      <p>
-        Using solar panels to power a water pump, the system
-        transports water from its source to an elevated reservoir,
-        where it is stored and distributed to two village outlets
-        through gravity-fed pipelines.
-      </p>
-
-      <p>
-        Completed between <strong>August 9–12, 2023</strong>,
-        the project eliminated the need for villagers to spend
-        2–3 hours traveling to collect water each day.
-        With reliable access to clean water, residents can improve
-        their daily living conditions, farmers can support their
-        crops and livestock, and children can dedicate more time
-        to education and other meaningful activities.
-      </p>
-
-      <p>
-        The project demonstrates how renewable energy and
-        sustainable engineering solutions can create a lasting
-        impact on underserved communities.
-      </p>
     </header>
 
+    <!-- SYSTEM ILLUSTRATION -->
     <figure>
-      <img src="solar-water-system.jpeg" width="1916" height="821" alt="Diagram of the solar-powered water system showing solar panels, a pump, lower and upper reservoirs, and distribution to two hamlets.">
+      <img
+        src="solar-water-system.jpeg"
+        width="1916"
+        height="821"
+        alt="Diagram of the solar-powered water system showing solar panels, a pump, lower and upper reservoirs, and distribution to two hamlets."
+      >
       <figcaption>Solar-powered water system overview</figcaption>
     </figure>
 
+    <!-- OVERVIEW -->
+    <section>
+      <h2>Overview</h2>
+
+      <p>
+        <strong>Water for Bisesmus</strong> was a collaborative
+        engineering and community development project led by
+        a team of 20 members, with 10 based in Irvine,
+        California, and 10 in Taiwan. Working together
+        across two locations, the team aimed to address
+        the limited access to clean water in Bisesmus
+        Village, East Nusa Tenggara (NTT), Indonesia,
+        where 852 residents previously had to travel
+        hours each day to collect water.
+      </p>
+
+      <p>
+        Through a combination of technical planning,
+        engineering calculations, and coordination with
+        local partners, the team developed a solar-powered
+        water pumping system that transports water to an
+        elevated reservoir for gravity-fed distribution
+        to the village. The project demonstrates how
+        international teamwork, renewable energy, and
+        practical engineering solutions can address
+        real-world challenges and improve the quality
+        of life in underserved communities.
+      </p>
+    </section>
+
+    <!-- MY ROLE -->
     <section>
       <h2>My Role – Project Lead</h2>
-      <p>Coordinated technical planning and vendor communication for a solar-powered water system.</p>
+      <p>
+        Coordinated technical planning and vendor
+        communication for a solar-powered water system.
+      </p>
 
       <h2>Engineering contributions</h2>
       <ul>
-        <li>Calculated pump capacity, total dynamic head, flow rate, and projected daily water output.</li>
-        <li>Sized the PV array using pump consumption, efficiency losses, and peak sun hours.</li>
-        <li>Helped design and oversee an elevated reservoir for gravity-driven distribution.</li>
+        <li>
+          Calculated pump capacity, total dynamic head,
+          flow rate, and projected daily water output.
+        </li>
+        <li>
+          Sized the PV array using pump consumption,
+          efficiency losses, and peak sun hours.
+        </li>
+        <li>
+          Helped design and oversee an elevated reservoir
+          for gravity-driven distribution.
+        </li>
       </ul>
+
       <p>Team contribution · October 2022–December 2023</p>
     </section>
 
+    <!-- PROJECT VIDEO -->
     <section>
       <h2>Project video</h2>
-      <iframe class="video" src="https://www.youtube.com/embed/Uh5m9lOqmhs" title="Water for Bisesmus project video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      <p><a href="https://youtu.be/Uh5m9lOqmhs">Watch the video on YouTube</a></p>
+
+      <iframe
+        class="video"
+        src="https://www.youtube.com/embed/Uh5m9lOqmhs"
+        title="Water for Bisesmus project video"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>
+
+      <p>
+        <a href="https://youtu.be/Uh5m9lOqmhs">
+          Watch the video on YouTube
+        </a>
+      </p>
     </section>
 
+    <!-- PROJECT REPORT -->
     <section>
       <h2>Water for Bisesmus report</h2>
-      <p><a href="Water_for_Bisesmus.pdf">Open or download the full PDF</a></p>
-      <iframe class="report" src="Water_for_Bisesmus.pdf" title="Water for Bisesmus project report"></iframe>
+
+      <p>
+        <a href="Water_for_Bisesmus.pdf">
+          Open or download the full PDF
+        </a>
+      </p>
+
+      <iframe
+        class="report"
+        src="Water_for_Bisesmus.pdf"
+        title="Water for Bisesmus project report"
+      ></iframe>
     </section>
+
   </main>
 </body>
 </html>
